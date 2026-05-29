@@ -143,7 +143,7 @@ var scenePlay = new Phaser.Class({
     this.jumpCount = 0;
     this.maxJumps = 2;
 
-    function resetPlayerPosition() {
+    const resetPlayerPosition = () => {
       if (currentLevel === 1) {
         activeScene.player.setPosition(100, 500);
       } else if (currentLevel === 2) {
@@ -151,7 +151,7 @@ var scenePlay = new Phaser.Class({
       } else {
         activeScene.player.setPosition(100, 500); // default fallback
       }
-    }
+    };
 
     // Kontrol
     this.cursors = this.input.keyboard.createCursorKeys();
@@ -222,7 +222,7 @@ var scenePlay = new Phaser.Class({
     this.coinEmitter.setPosition(-100, -100);
     this.coinEmitter.explode();
 
-    var collectCoin = (player, coin) => {
+    const collectCoin = (player, coin) => {
       countCoin += 10;
       coinText.setText(countCoin.toString());
       activeScene.snd_coin.play();
@@ -250,10 +250,10 @@ var scenePlay = new Phaser.Class({
     };
     this.physics.add.overlap(this.player, coins, collectCoin, null, this);
 
-    var currentLevel = 1; // Fixed: Start from level 1
+    let currentLevel = 1; // Fixed: Start from level 1
     this.gameStarted = false;
 
-    var prepareWorld = function () {
+    const prepareWorld = () => {
       platforms.clear(true, true);
       resetPlayerPosition();
 
@@ -365,7 +365,7 @@ var scenePlay = new Phaser.Class({
         enemy.allowGravity = false;
       }
     };
-    var newLavelTransition = function () {
+    const newLavelTransition = () => {
       var levelTransitionText = activeScene.add.text(
         activeScene.game.canvas.width / 2,
         activeScene.game.canvas.height / 2,
@@ -405,9 +405,9 @@ var scenePlay = new Phaser.Class({
       });
     };
 
-    var enemies = this.physics.add.group();
+    const enemies = this.physics.add.group();
 
-    var hitEnemy = function (player, enemy) {
+    const hitEnemy = (player, enemy) => {
       this.physics.pause();
       player.setTint(0xff0000);
 
